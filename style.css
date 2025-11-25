@@ -107,22 +107,31 @@ img{
 
 .intro-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 2.2fr 1fr;  /* 왼쪽 넓게, 오른쪽 좁게 */
     gap: 40px;
     align-items: center;
 }
 
+/* 텍스트 폭 제한 풀기 */
 .intro-text p {
     font-size: 20px;
     line-height: 1.6;
     margin: 0;
+    max-width: none;   /* 이 줄 추가 (또는 기존 max-width 삭제) */
 }
 
+/* 캐릭터를 컬럼의 오른쪽 끝으로 붙이기 */
+.intro-video {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* 캐릭터 크기 고정 + 오른쪽 정렬 */
 .intro-video video {
-    width: 40%;
+    width: 260px;      /* 필요하면 230~300px 사이에서 맞춰봐 */
     border-radius: 8px;
     display: block;
-    filter: brightness(1.03); /* 1 = 그대로, 1.03 = 3% 밝게 */
+    filter: brightness(1.03);
 }
 
 /* 반응형 */
@@ -192,6 +201,25 @@ img{
 }
 
 /* PAST EXHIBITION 하단 그리드 */
+/* PROJECTS 그리드 (3 x 2) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 가로 3 */
+    gap: 20px;
+}
+
+.project-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-item img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1/1;      /* 정사각형 */
+    object-fit: cover;
+}
+/* PROJECTS 그리드 (3 x 2) */
 .past-grid{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -262,6 +290,10 @@ img{
     font-size: 18px;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 /* 반응형 */
 @media (max-width: 900px){
     .intro p{
@@ -270,7 +302,8 @@ img{
 
     .current-grid,
     .past-grid,
-    .about-layout{
+    .about-layout,
+    .projects-grid{
         grid-template-columns: 1fr;
     }
 
@@ -300,4 +333,34 @@ img{
     .logo{
         font-size: 24px;
     }
+}
+
+    .hover-video {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hover-video .thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hover-video .preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+        
+.hover-video:hover .preview {
+    display: block;
+}
+        
+.hover-video:hover .thumb {
+    display: none;
 }
